@@ -109,6 +109,24 @@ Tests/            ResolverTests, DutiFormatTests, ConfigStoreTests
 6. **Import/export:** the duti format and JSON profiles.
 7. **Release:** app icon, signing, notarization, DMG, Homebrew Cask, README, LICENSE.
 
+## Implementation status (2026-11-12)
+
+Milestones 1–6 are done, including the v1.x items (menu bar, change watching, CLI). Only milestone 7 (Release) is open.
+Build with `make run`; see README.md.
+
+Deviations from the plan, and findings:
+- **Login enforcement uses a plain LaunchAgent** (`~/Library/LaunchAgents/dev.shepherd.apply.plist`) instead of
+  `SMAppService`, so it also works for unsigned local builds. Switch to `SMAppService.agent` once the app is signed.
+- **Group items:** `utis` and `extensions` are a single `items` list in duti notation (`.ext` or UTI).
+  Groups list concrete types; there is no automatic expansion of UTI conformance, because macOS has no API to list every type.
+- **Confirmation dialogs are not limited to the browser:** on macOS 27, replacing an existing *file-type* default
+  also made macOS ask for confirmation. Declining makes the API fail ("The file couldn't be opened"), which Shepherd
+  reports as a failed change. Consequence: login enforcement and auto-restore may show one dialog per changed type.
+- **"Reset to system default"** was not built: there is no public API to remove a default.
+  Removing an item only stops managing it.
+- **SwiftUI pitfall:** the `App` body must not observe `AppModel`. Doing so re-evaluated every scene on each change
+  and overflowed the stack. Only a small `MenuBarState` is observed there.
+
 ## Open decisions
 
 - Final project license (MIT suggested).
