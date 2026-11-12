@@ -17,14 +17,12 @@ struct ShepherdApp: App {
     var body: some Scene {
         Window("Shepherd", id: "main") {
             ContentView()
-                .environmentObject(model)
                 .frame(minWidth: 860, minHeight: 520)
         }
         .commands { ShepherdCommands(model: model) }
 
         Settings {
             SettingsView()
-                .environmentObject(model)
         }
 
         MenuBarExtra(isInserted: Binding(
@@ -32,7 +30,6 @@ struct ShepherdApp: App {
             set: { [model] in model.settings.showMenuBarIcon = $0 }
         )) {
             MenuBarContent()
-                .environmentObject(model)
         } label: {
             MenuBarLabel(model: model)
         }
@@ -94,7 +91,7 @@ struct ShepherdCommands: Commands {
 }
 
 struct MenuBarContent: View {
-    @EnvironmentObject private var model: AppModel
+    @ObservedObject private var model = AppModel.shared
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {

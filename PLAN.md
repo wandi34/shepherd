@@ -126,6 +126,9 @@ Deviations from the plan, and findings:
   Removing an item only stops managing it.
 - **SwiftUI pitfall:** the `App` body must not observe `AppModel`. Doing so re-evaluated every scene on each change
   and overflowed the stack. Only a small `MenuBarState` is observed there.
+- **No `@EnvironmentObject`:** SwiftUI re-renders `Table`/`List` rows that are being removed without their
+  environment object, which crashed the app after applying (or when switching the status filter). Views use
+  `AppModel.shared` directly; app names and icons come from `AppCatalog.shared`.
 
 ## Open decisions
 

@@ -4,13 +4,13 @@ import SwiftUI
 
 /// App icon + name for a bundle identifier.
 struct AppLabel: View {
-    @EnvironmentObject private var model: AppModel
+    private let catalog = AppCatalog.shared
     let bundleID: String?
     var placeholder = "—"
 
     var body: some View {
         if let bundleID {
-            let info = model.catalog.info(for: bundleID)
+            let info = catalog.info(for: bundleID)
             HStack(spacing: 6) {
                 if let icon = info.icon {
                     Image(nsImage: icon)
@@ -58,7 +58,7 @@ struct StateBadge: View {
 
 /// A menu that lets the user choose an application.
 struct AppPicker: View {
-    @EnvironmentObject private var model: AppModel
+    private let catalog = AppCatalog.shared
     let selection: String?
     let candidates: [AppCandidate]
     var noneLabel = "Not configured"
@@ -74,7 +74,7 @@ struct AppPicker: View {
                     Button {
                         onSelect(candidate.bundleID)
                     } label: {
-                        let info = model.catalog.info(for: candidate.bundleID)
+                        let info = catalog.info(for: candidate.bundleID)
                         if let icon = info.icon {
                             Image(nsImage: icon)
                         }

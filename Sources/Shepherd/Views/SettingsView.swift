@@ -2,7 +2,7 @@ import ShepherdCore
 import SwiftUI
 
 struct SettingsView: View {
-    @EnvironmentObject private var model: AppModel
+    @ObservedObject private var model = AppModel.shared
 
     var body: some View {
         Form {

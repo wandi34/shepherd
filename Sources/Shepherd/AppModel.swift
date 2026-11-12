@@ -41,7 +41,7 @@ final class AppModel: ObservableObject {
 
     let store: ConfigStore
     let client: LaunchServicesClient
-    let catalog = AppCatalog()
+    let catalog = AppCatalog.shared
     let menuBar: MenuBarState
     private let loginAgent = LoginAgent()
     private var watcher: ChangeWatcher?
@@ -264,6 +264,8 @@ struct AppCandidate: Identifiable, Hashable {
 /// Caches display names and icons of applications by bundle identifier.
 @MainActor
 final class AppCatalog {
+    static let shared = AppCatalog()
+
     struct Info {
         let name: String
         let url: URL?

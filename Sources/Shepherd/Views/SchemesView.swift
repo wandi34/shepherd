@@ -2,7 +2,7 @@ import ShepherdCore
 import SwiftUI
 
 struct SchemesView: View {
-    @EnvironmentObject private var model: AppModel
+    @ObservedObject private var model = AppModel.shared
     @State private var newScheme = ""
 
     var body: some View {

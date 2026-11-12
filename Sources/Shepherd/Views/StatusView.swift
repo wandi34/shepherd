@@ -9,7 +9,7 @@ struct StatusView: View {
         var id: String { rawValue }
     }
 
-    @EnvironmentObject private var model: AppModel
+    @ObservedObject private var model = AppModel.shared
     @State private var filter: Filter = .configured
     @State private var search = ""
 
@@ -63,6 +63,11 @@ struct StatusView: View {
             footer
         }
         .navigationTitle("Status")
+        #if DEBUG
+        .onReceive(NotificationCenter.default.publisher(for: DebugSnapshots.selectNotification)) { note in
+            if note.object as? String == "filterdiffers" { filter = .differs }
+        }
+        #endif
         .searchable(text: $search, placement: .toolbar)
         .toolbar {
             ToolbarItem(placement: .principal) {
@@ -89,7 +94,7 @@ struct StatusView: View {
 }
 
 struct ConflictBanner: View {
-    @EnvironmentObject private var model: AppModel
+    @ObservedObject private var model = AppModel.shared
     let conflicts: [Conflict]
 
     var body: some View {

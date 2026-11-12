@@ -9,7 +9,7 @@ enum SidebarItem: Hashable {
 }
 
 struct ContentView: View {
-    @EnvironmentObject private var model: AppModel
+    @ObservedObject private var model = AppModel.shared
     @State private var selection: SidebarItem? = .status
 
     var body: some View {
@@ -78,7 +78,7 @@ struct ContentView: View {
             }
         }
         .sheet(isPresented: $model.showApplySheet) {
-            ApplySheet().environmentObject(model)
+            ApplySheet()
         }
         .alert("Shepherd", isPresented: Binding(
             get: { model.errorMessage != nil },
@@ -90,7 +90,7 @@ struct ContentView: View {
         }
         #if DEBUG
         .onReceive(NotificationCenter.default.publisher(for: DebugSnapshots.selectNotification)) { note in
-            if ["applyrun", "applydone"].contains(note.object as? String) { return }
+            if ["applyrun", "applydone", "filterdiffers"].contains(note.object as? String) { return }
             model.showApplySheet = false
             switch note.object as? String {
             case "group0": selection = model.profile.groups.first.map { .group($0.id) }

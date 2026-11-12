@@ -2,7 +2,7 @@ import ShepherdCore
 import SwiftUI
 
 struct GroupDetailView: View {
-    @EnvironmentObject private var model: AppModel
+    @ObservedObject private var model = AppModel.shared
     @Binding var group: FileGroup
     let onDelete: () -> Void
     @State private var newItem = ""
@@ -74,7 +74,7 @@ struct GroupDetailView: View {
 
 /// One type in a group: its current default and an optional per-type override.
 private struct ItemRow: View {
-    @EnvironmentObject private var model: AppModel
+    @ObservedObject private var model = AppModel.shared
     let type: TypeRef
     let groupApp: String?
 

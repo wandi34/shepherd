@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Shows a diff (current → configured) and applies the selected changes.
 struct ApplySheet: View {
-    @EnvironmentObject private var model: AppModel
+    @ObservedObject private var model = AppModel.shared
     @Environment(\.dismiss) private var dismiss
     @State private var excluded: Set<String> = []
     @State private var finished = false

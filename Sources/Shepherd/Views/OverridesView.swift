@@ -2,7 +2,7 @@ import ShepherdCore
 import SwiftUI
 
 struct OverridesView: View {
-    @EnvironmentObject private var model: AppModel
+    @ObservedObject private var model = AppModel.shared
     @State private var newType = ""
 
     var body: some View {
