@@ -51,7 +51,7 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
             Section {
-                Text("Shepherd \(ShepherdInfo.version). duti-compatible import/export; duti by Andrew Mortensen is in the public domain.")
+                Text("Shepherd \(ShepherdInfo.version) · MIT License. duti-compatible import/export; duti by Andrew Mortensen is in the public domain.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

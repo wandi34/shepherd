@@ -11,8 +11,7 @@ configuration and re-applies it at login.
 - Calling a CLI tool as a separate process does not link it into our code, so it would not impose its license on us.
 - **Decision:** use native Apple APIs (`NSWorkspace`) instead of depending on duti. Support duti's file format
   for import/export as a compatibility feature.
-- The project's own license is freely selectable. Default suggestion: **MIT**. Alternatives: GPL-3.0 (keep forks
-  open) or proprietary (if sold).
+- The project's own license is freely selectable. **Decided: MIT** (see LICENSE).
 
 ## Tech stack
 
@@ -132,6 +131,5 @@ Deviations from the plan, and findings:
 
 ## Open decisions
 
-- Final project license (MIT suggested).
 - Whether to keep an optional duti backend (e.g. for users who already maintain `.duti` files) or rely on import/export only.
 - Whether menu-bar mode is part of v1.0 or comes later.

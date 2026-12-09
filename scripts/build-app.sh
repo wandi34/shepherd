@@ -30,7 +30,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>LSMinimumSystemVersion</key>     <string>13.0</string>
     <key>LSApplicationCategoryType</key>  <string>public.app-category.utilities</string>
     <key>NSHighResolutionCapable</key>    <true/>
-    <key>NSHumanReadableCopyright</key>   <string>Shepherd ${VERSION}</string>
+    <key>NSHumanReadableCopyright</key>   <string>Copyright © 2026 Andreas Winter. MIT License.</string>
 </dict>
 </plist>
 PLIST

@@ -87,4 +87,4 @@ scripts/build-app.sh    wraps the SwiftPM binary into Shepherd.app
 
 ## License
 
-Not chosen yet (MIT suggested, see PLAN.md). duti, whose file format is supported, is in the public domain.
+MIT, see [LICENSE](LICENSE). duti, whose file format is supported, is in the public domain.
